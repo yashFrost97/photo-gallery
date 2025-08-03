@@ -1,0 +1,61 @@
+/* Custom styles for AWS S3 Photo Gallery */
+
+/* Additional styling for the gallery */
+.gallery-container {
+    padding: 20px 0;
+}
+
+/* Custom hover effect for photo cards */
+.photo-card {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Custom styling for the upload button */
+.custom-upload-btn {
+    background-color: #0d6efd;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.custom-upload-btn:hover {
+    background-color: #0b5ed7;
+}
+
+/* Styling for empty gallery message */
+.empty-gallery-message {
+    padding: 50px;
+    text-align: center;
+    color: #6c757d;
+    font-size: 1.2rem;
+}
+
+/* Custom footer */
+.gallery-footer {
+    margin-top: 50px;
+    padding: 20px 0;
+    text-align: center;
+    border-top: 1px solid #dee2e6;
+    color: #6c757d;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .photo-img {
+        height: 150px;
+    }
+}
+
+@media (max-width: 576px) {
+    .upload-area {
+        padding: 15px;
+    }
+    
+    .photo-card {
+        margin-bottom: 15px;
+    }
+}

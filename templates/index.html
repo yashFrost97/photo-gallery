@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS S3 Photo Gallery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <style>
+        .photo-card {
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        .photo-card:hover {
+            transform: scale(1.03);
+        }
+        .photo-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 5px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            background-color: #f8f9fa;
+        }
+        .upload-area:hover {
+            border-color: #0d6efd;
+        }
+        .upload-area.highlight {
+            border-color: #0d6efd;
+            background-color: #e8f0fe;
+        }
+        .flash-messages {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <h1 class="text-center mb-5">AWS S3 Photo Gallery</h1>
+        
+        <!-- Flash Messages -->
+        <div class="flash-messages">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-info alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+        
+        <!-- Upload Form -->
+        <div class="upload-area">
+            <h3 class="mb-3">Upload New Photo</h3>
+            <form action="{{ url_for('upload_file') }}" method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <input class="form-control" type="file" id="formFile" name="file" accept=".png,.jpg,.jpeg,.gif">
+                    <div id="file-name-display" class="form-text mt-1"></div>
+                </div>
+                <button type="submit" class="btn btn-primary">Upload</button>
+            </form>
+        </div>
+        
+        <!-- Photo Gallery -->
+        <div class="row" id="gallery">
+            {% if photos %}
+                {% for photo in photos %}
+                    <div class="col-md-4 col-sm-6 photo-card">
+                        <div class="card">
+                            <img src="{{ photo.url }}" class="photo-img" alt="{{ photo.key }}">
+                            <div class="card-body">
+                                <h5 class="card-title text-truncate">{{ photo.key }}</h5>
+                                <p class="card-text">
+                                    <small class="text-muted">
+                                        Size: {{ (photo.size / 1024)|round(2) }} KB<br>
+                                        Modified: {{ photo.last_modified.strftime('%Y-%m-%d %H:%M:%S') }}
+                                    </small>
+                                </p>
+                                <form action="{{ url_for('delete_file', key=photo.key) }}" method="post" onsubmit="return confirm('Are you sure you want to delete this photo?');">
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center">
+                    <p>No photos found. Upload some photos to get started!</p>
+                </div>
+            {% endif %}
+        </div>
+        
+        <!-- Footer -->
+        <footer class="gallery-footer">
+            <p>&copy; 2025 AWS S3 Photo Gallery</p>
+            <p><small>A simple photo gallery application built with Python Flask and AWS S3</small></p>
+        </footer>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/gallery.js') }}"></script>
+</body>
+</html>
